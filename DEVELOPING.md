@@ -11,3 +11,9 @@ Keep licence notices with redistributed code and binaries.
 With Playwright and Edge available, run `node Source/Tests/press-browser.cjs`. `MATERIAL_TEST_OUTPUT` chooses an evidence folder. It checks artistic and technical channels, comparison/Undo, project restoration, raised metals, and a bundled open font imported under a unique family and reopened in a fresh page. Test font files remain outside redistributable examples.
 
 For Windows, copy Source/Native-probes/press-finish.js into a new test folder as probe.js, set JAGO_SUITE_ROOT to a private test location, then launch the built app with --suite-test and that folder. The existing release-probe.js covers navigation, generation and examples. Never use a personal app profile for test runs.
+
+## Interface (0.19)
+
+`index.html` in `Source/Web` holds the bar, rail, canvas tools and panel. Feature scripts still rebuild the inspector after each edit; `shell.js` runs last and sorts that inspector into cards, sliders and layer actions, then handles the rail, Find and Send. `material.css` holds this studio's colours and parts.
+
+`look.css`, `look.js` and `fonts` are copies of the look shared by every studio. Edit them in `Jago-Suite/Suite/Look` and run `sync.cjs` there. Run `node Source/Tests/shell-browser.cjs` after interface changes.

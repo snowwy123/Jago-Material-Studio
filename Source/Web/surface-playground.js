@@ -27,7 +27,7 @@ const SurfacePlayground=(()=>{
   }
   $('surfacePackage').onclick=async()=>{const b=$('surfacePackage'),size=+$('surfaceMapSize').value,p=clone(project),layerId=$('surfaceScope').value==='layer'?current()?.id:null;b.disabled=true;$('surfacePackageStatus').textContent='Preparing maps and keeping your source…';try{const data=await pack(p,size,{layerId});download(new Blob([JSON.stringify(data)],{type:'application/json'}),safeName(p.name)+'.jagosurface');if($('surfacePackageStatus'))$('surfacePackageStatus').textContent='Saved. In Workshop choose From Material. Core work stays offline and neither app requires the other.';}catch(e){if($('surfacePackageStatus'))$('surfacePackageStatus').textContent=e.message;}finally{if(b.isConnected)b.disabled=false;}};
  }
- const button=document.createElement('button');button.id='surfaceWorkshop';button.textContent='Surface workshop…';button.onclick=open;($('craftBench')||document.querySelector('header')).append(button);
+ $('surfaceWorkshop').onclick=open;
  const css=document.createElement('style');css.textContent='.surface-steps{padding-left:22px}.surface-steps>li{padding:10px 0;border-bottom:1px solid var(--line)}.surface-steps strong{display:block;margin-bottom:8px}.surface-steps p{margin:6px 0}.surface-steps small{color:var(--muted)}';document.head.append(css);
  return{pack,open};
 })();

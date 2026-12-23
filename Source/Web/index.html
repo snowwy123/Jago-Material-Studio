@@ -1,19 +1,132 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jago Material Studio</title><style>/*STYLE*/</style><style>/*CRAFT_STYLE*/</style><style>/*REFINEMENT_STYLE*/</style><style>/*OBJECT_STYLE*/</style><style>/*WORKSPACE_STYLE*/</style></head><body>
-<header><div class="brand"><span class="mark">◈</span><div>JAGO MATERIAL<small>Crafted artwork · materials, marks & objects · 0.12.0</small></div></div><input id="projectName" aria-label="Project name" maxlength="100"><div class="header-actions"><button id="undo" title="Undo · Ctrl Z">↶ Undo</button><button id="redo" title="Redo · Ctrl Shift Z">↷ Redo</button><button id="new">New</button><button id="open">Open</button><button id="save">Save project</button><button id="export" class="primary">Export…</button><button id="help" aria-label="Help">?</button></div></header>
-<div class="workspace"><aside class="left"><div class="tabs" role="tablist" aria-label="Starting workspace"><button role="tab" id="makeTab" aria-selected="true">Make a surface</button><button role="tab" id="treatTab" aria-selected="false">Treat artwork</button></div><div id="starters"></div><div class="section"><h2>Layers</h2><p class="hint">Top layers sit above those below.</p><div id="layers"></div><div class="row"><button id="add">+ Surface</button><button id="image">+ Image</button><button id="text">+ Text</button><button id="shape">+ Shape</button></div></div></aside>
-<main><div class="viewbar"><span id="surfaceHint">Editable layers · repeatable seeds</span><div class="row"><button id="moveLayer" aria-pressed="false">Move layer</button><button id="viewSingle" aria-pressed="true">Canvas</button><button id="viewTile" aria-pressed="false">Repeat preview</button><button id="compare" aria-pressed="false">Before / after</button></div></div><div id="stage"><canvas id="preview" width="768" height="768" aria-label="Material canvas"></canvas><span id="busy" hidden>Updating…</span></div><footer><span id="status" role="status">Ready</span><span id="renderInfo"></span><span id="recovery">Recovery kept on this device</span><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomValue">100%</span><button id="zoomIn" aria-label="Zoom in">+</button><button id="fit">Fit</button></footer></main>
-<aside class="right"><div id="inspector"></div></aside></div>
-<dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close dialog">×</button></div><div id="dialogBody"></div></dialog><input type="file" id="file" hidden><script>/*ENGINE*/</script><script>/*CORE*/</script><script>/*WORKER*/</script><script>/*RENDER*/</script><script>/*APP*/</script><script>/*NEXT*/</script><script>/*POLISH*/</script><script>/*CRAFT_ENGINE*/</script><script>/*CRAFT_UI*/</script><script>/*CRAFT_MOTION*/</script><script>/*CRAFT_DEPTH*/</script><script>/*CRAFT_FINISH*/</script><script>/*REFINEMENT_ENGINE*/</script><script>/*REFINEMENT_UI*/</script><script>/*REFINEMENT_TOOLS*/</script><script>/*OBJECT_ENGINE*/</script><script>/*OBJECT_UI*/</script><script>/*GLASS_REFINEMENT*/</script><script>/*DRAWING_WORKSHOP*/</script><script>/*SUITE*/</script><script>/*ADAPTER*/</script><script>/*CRAFT_CONNECT*/</script><script>/*WORKSPACE_UI*/</script><script>/*ARTWORK_TOOLS*/</script><script>/*MATERIAL_DEPTH*/</script><script>/*EDITOR_DEPTH*/</script><script>/*MOTION_WORKSHOP*/</script><script>/*PIECE_TREATMENTS*/</script><style>/*EDITOR_DEPTH_STYLE*/</style><script>/*WORKSHOP_REFINEMENT*/</script><style>/*WORKSHOP_REFINEMENT_STYLE*/</style><script>/*CRAFT_BENCH*/</script><style>/*CRAFT_BENCH_STYLE*/</style><script>/*STUDIO_REFINEMENT*/</script><script>/*SEED_WORKSHOP*/</script><style>/*STUDIO_REFINEMENT_STYLE*/</style><script>/*SUITE_ROUND*/
-/*SURFACE_WORKBENCH*/
-/*SCANNED_TEXTURE*/
-/*PRESS_FINISH*/
-/*METAL_LETTERING*/</script><script>/*LIT_EXPORT*/</script><script>/*SURFACE_PLAYGROUND*/</script></body></html>
+<!doctype html>
+<html lang="en" data-theme="sketchbook">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jago Material Studio</title>
+<style>/*LOOK_STYLE*/</style>
+<style>/*MATERIAL_STYLE*/</style>
+</head>
+<body>
+<!-- Top bar. Shared suite actions collect in #appMenu; shell.js lifts Send to studio into #sendSlot. -->
+<div id="bar" role="banner">
+  <button id="benchBtn" popovertarget="appMenu" aria-haspopup="menu" title="Jago Material menu"><span class="craft">Material</span><svg class="i" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+  <nav id="tasks" aria-label="Tasks">
+    <button data-task="add">Add</button>
+    <button data-bench-tab="source">Material</button>
+    <button data-bench-tab="treatments">Finish</button>
+    <button data-bench-tab="arrange">Place</button>
+    <button data-bench-tab="motion">Motion</button>
+  </nav>
+  <div class="bar-tools">
+    <button id="undo" class="sq" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button id="redo" class="sq" title="Redo (Ctrl+Y)" aria-label="Redo"><svg class="i" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button id="findTool" class="sq" title="Find anything (Ctrl+K)" aria-label="Find anything"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></button>
+    <button id="save" class="flat" title="Save project (Ctrl+S)">Save</button>
+    <span id="sendSlot"></span>
+    <button id="export" class="go">Export</button>
+  </div>
+</div>
 
+<div id="appMenu" class="menu" popover>
+  <header>
+    <div class="top-actions">
+      <button id="new">New…</button>
+      <button id="open">Open…</button>
+      <button class="narrow" data-press="save">Save project</button>
+      <button class="narrow" data-press="sendToStudio">Send to a studio…</button>
+      <button id="surfaceWorkshop">Surfaces for 3D Workshop…</button>
+      <button id="help" aria-label="Help and shortcuts">Help and shortcuts</button>
+      <label>Name<input id="projectName" aria-label="Project name" maxlength="100"></label>
+      <label>Appearance<select id="studioTheme" aria-label="Application appearance"><option value="sketchbook">Sketchbook</option><option value="charcoal">Charcoal</option><option value="paper">Paper</option><option value="plum">Plum</option><option value="candy">Candy</option><option value="forest">Forest</option><option value="blueprint">Blueprint</option></select></label>
+    </div>
+  </header>
+  <p id="recovery" class="help"></p>
+</div>
 
+<aside id="rail" aria-label="Layers">
+  <button class="chip add" id="railAdd" title="Add a layer" aria-label="Add a layer"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <div id="railChips"></div>
+  <button class="chip add" id="railLayers" title="Arrange layers and pieces" aria-label="Arrange layers and pieces"><svg class="i" viewBox="0 0 24 24"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg></button>
+</aside>
 
+<main id="desk">
+  <div id="stage"><canvas id="preview" width="768" height="768" aria-label="Material canvas"></canvas></div>
+  <span id="busy" hidden>Drawing…</span>
+  <div id="emptyStage" hidden>
+    <h2>Start with a surface or a drawing</h2>
+    <p>Pick a material, draw a shape, type some words or bring in a picture. Everything stays editable.</p>
+    <div class="acts"><button id="emptyMaterials" class="go">Choose a material</button><button id="emptyDraw" class="btn">Draw or import</button></div>
+  </div>
+  <div id="toolDock"></div>
+  <div id="viewPill" class="pill">
+    <button id="zoomOut" class="sq" aria-label="Zoom out" title="Zoom out"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="fit" title="Fit to window (0)"><span id="zoomValue">100%</span></button>
+    <button id="zoomIn" class="sq" aria-label="Zoom in" title="Zoom in"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="viewTile" aria-pressed="false" title="Show the surface repeated"><svg class="i s" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="word">Repeat</span></button>
+    <button id="compare" aria-pressed="false" title="Show the artwork without its finishes"><svg class="i s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 8h4M12 12h7M12 16h4"/></svg><span class="word">Before</span></button>
+    <button id="viewBtn" popovertarget="viewMenu" title="Lighting, surface maps and detail"><span>View</span><svg class="i s" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></svg></button>
+  </div>
+  <button id="surprise"></button>
+  <div id="timeStrip" hidden></div>
+</main>
 
+<div id="viewMenu" class="menu fields viewbar" popover data-stay>
+  <h2>View</h2>
+  <div class="row"><button id="viewSingle" aria-pressed="true">Canvas</button><button id="moveLayer" aria-pressed="false" hidden>Move layer</button></div>
+  <p class="help"><span id="surfaceHint"></span> <span id="renderInfo"></span></p>
+</div>
 
+<aside id="panel" class="fields" aria-label="Settings">
+  <section id="library">
+    <div class="tabs"><button id="makeTab"></button><button id="treatTab"></button></div>
+    <div id="starters"></div>
+  </section>
+  <div hidden><div id="inspector"></div><div id="layers"></div><button id="add"></button><button id="image">Import a picture…</button><button id="text">Text</button><button id="shape"></button></div>
+</aside>
 
-
-
-
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close dialog"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="dialogBody"></div></dialog>
+<div id="status" role="status"></div>
+<input type="file" id="file" hidden>
+<script>/*LOOK*/</script>
+<script>/*ENGINE*/</script>
+<script>/*CORE*/</script>
+<script>/*WORKER*/</script>
+<script>/*RENDER*/</script>
+<script>/*APP*/</script>
+<script>/*NEXT*/</script>
+<script>/*POLISH*/</script>
+<script>/*CRAFT_ENGINE*/</script>
+<script>/*CRAFT_UI*/</script>
+<script>/*CRAFT_MOTION*/</script>
+<script>/*CRAFT_DEPTH*/</script>
+<script>/*CRAFT_FINISH*/</script>
+<script>/*REFINEMENT_ENGINE*/</script>
+<script>/*REFINEMENT_UI*/</script>
+<script>/*REFINEMENT_TOOLS*/</script>
+<script>/*OBJECT_ENGINE*/</script>
+<script>/*OBJECT_UI*/</script>
+<script>/*GLASS_REFINEMENT*/</script>
+<script>/*DRAWING_WORKSHOP*/</script>
+<script>/*SUITE*/</script>
+<script>/*ADAPTER*/</script>
+<script>/*CRAFT_CONNECT*/</script>
+<script>/*WORKSPACE_UI*/</script>
+<script>/*ARTWORK_TOOLS*/</script>
+<script>/*MATERIAL_DEPTH*/</script>
+<script>/*EDITOR_DEPTH*/</script>
+<script>/*MOTION_WORKSHOP*/</script>
+<script>/*PIECE_TREATMENTS*/</script>
+<script>/*WORKSHOP_REFINEMENT*/</script>
+<script>/*CRAFT_BENCH*/</script>
+<script>/*STUDIO_REFINEMENT*/</script>
+<script>/*SEED_WORKSHOP*/</script>
+<script>/*SUITE_ROUND*/</script>
+<script>/*SURFACE_WORKBENCH*/</script>
+<script>/*SCANNED_TEXTURE*/</script>
+<script>/*PRESS_FINISH*/</script>
+<script>/*METAL_LETTERING*/</script>
+<script>/*LIT_EXPORT*/</script>
+<script>/*SURFACE_PLAYGROUND*/</script>
+<script>/*SHELL*/</script>
+</body></html>
