@@ -45,6 +45,7 @@ const parts={
  METAL_LETTERING:'metal-lettering.js',
  LIT_EXPORT:'lit-export.js',
  SURFACE_PLAYGROUND:'surface-playground.js',
+ SHAPE_VIEW:'shape-view.js',
  SHELL:'shell.js'
 };
 let html=read('index.html');

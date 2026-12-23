@@ -58,12 +58,29 @@
     <p>Pick a material, draw a shape, type some words or bring in a picture. Everything stays editable.</p>
     <div class="acts"><button id="emptyMaterials" class="go">Choose a material</button><button id="emptyDraw" class="btn">Draw or import</button></div>
   </div>
+  <canvas id="shapeCanvas" tabindex="0" aria-label="The material on a shape. Drag to turn it, scroll to zoom, hold Shift and drag to move the light." hidden></canvas>
+  <div id="shapeBar" class="pill" hidden>
+    <button data-shape-kind="ball" aria-pressed="true">Ball</button><button data-shape-kind="block" aria-pressed="false">Block</button><button data-shape-kind="drum" aria-pressed="false">Drum</button><button data-shape-kind="cloth" aria-pressed="false">Cloth</button><button data-shape-kind="sheet" aria-pressed="false">Sheet</button>
+    <button popovertarget="shapeMenu" title="Repeat, relief, light and saving"><span>Settings</span><svg class="i s" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+    <button id="shapeLeave" class="sq" title="Back to the flat canvas (Esc)" aria-label="Back to the flat canvas"><svg class="i s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="shapeMenu" class="menu fields" popover data-stay>
+    <h2>On a shape</h2>
+    <label class="slide">Repeat<input id="shapeRepeat" type="range" min="1" max="8" step="1"><output id="shapeRepeatValue" data-own=""></output></label>
+    <label class="slide">Relief<input id="shapeRelief" type="range" min="0" max="2" step=".05"><output id="shapeReliefValue" data-own=""></output></label>
+    <label class="slide">Light<input id="shapeLight" type="range" min="0" max="1" step=".01"><output id="shapeLightValue" data-own=""></output></label>
+    <label>Backdrop<input id="shapeBack" type="color" value="#e8dfd0"></label>
+    <label class="check"><input id="shapeSpin" type="checkbox">Turn slowly</label>
+    <div class="acts"><button id="shapePicture" class="btn">Save picture</button><button id="shapeModel" class="btn">Save 3D file (GLB)</button></div>
+    <p class="help">Drag to turn, scroll to zoom. Hold Shift and drag to move the light.</p>
+  </div>
   <div id="toolDock"></div>
   <div id="viewPill" class="pill">
     <button id="zoomOut" class="sq" aria-label="Zoom out" title="Zoom out"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
     <button id="fit" title="Fit to window (0)"><span id="zoomValue">100%</span></button>
     <button id="zoomIn" class="sq" aria-label="Zoom in" title="Zoom in"><svg class="i s" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
     <button id="viewTile" aria-pressed="false" title="Show the surface repeated"><svg class="i s" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="word">Repeat</span></button>
+    <button id="shapeBtn" aria-pressed="false" title="See the material on a ball, a block or cloth"><svg class="i s" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="word">On a shape</span></button>
     <button id="compare" aria-pressed="false" title="Show the artwork without its finishes"><svg class="i s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 8h4M12 12h7M12 16h4"/></svg><span class="word">Before</span></button>
     <button id="viewBtn" popovertarget="viewMenu" title="Lighting, surface maps and detail"><span>View</span><svg class="i s" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></svg></button>
   </div>
@@ -128,5 +145,6 @@
 <script>/*METAL_LETTERING*/</script>
 <script>/*LIT_EXPORT*/</script>
 <script>/*SURFACE_PLAYGROUND*/</script>
+<script>/*SHAPE_VIEW*/</script>
 <script>/*SHELL*/</script>
 </body></html>

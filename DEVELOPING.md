@@ -17,3 +17,7 @@ For Windows, copy Source/Native-probes/press-finish.js into a new test folder as
 `index.html` in `Source/Web` holds the bar, rail, canvas tools and panel. Feature scripts still rebuild the inspector after each edit; `shell.js` runs last and sorts that inspector into cards, sliders and layer actions, then handles the rail, Find and Send. `material.css` holds this studio's colours and parts.
 
 `look.css`, `look.js` and `fonts` are copies of the look shared by every studio. Edit them in `Jago-Suite/Suite/Look` and run `sync.cjs` there. Run `node Source/Tests/shell-browser.cjs` after interface changes.
+
+## On a shape (0.20)
+
+`shape-view.js` draws the current colour, height, roughness and metallic maps on a WebGL 2 mesh over the canvas and refreshes after every edit. View settings are never saved in a project. `MaterialShape` (meshes and the GLB writer) has no page parts, so `Source/Tests/shape.test.cjs` runs it in Node. Page check: `Source/Tests/shape-browser.cjs`.

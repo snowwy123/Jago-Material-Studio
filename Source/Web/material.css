@@ -193,3 +193,10 @@ dialog:has(#genCandidates){width:min(860px,94vw)}
 dialog:has(.press-layout){width:min(1060px,94vw)}
 #dialogBody button:not(:has(canvas)){margin:3px 3px 3px 0}
 .library-cards button:not(:has(canvas)){order:-1}
+
+/* On a shape */
+#shapeCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;cursor:grab;outline-offset:-3px}#shapeCanvas:active{cursor:grabbing}
+#shapeBar{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:5}
+.on-shape #toolDock,.on-shape #zoomOut,.on-shape #fit,.on-shape #zoomIn,.on-shape #viewTile{display:none}
+#shapeCanvas[hidden],#shapeBar[hidden]{display:none}
+.on-shape :is(#viewPill,#surprise,#timeStrip,#busy){z-index:4}
