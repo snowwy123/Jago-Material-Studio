@@ -561,7 +561,7 @@
           flash(e);
         });
     PRESETS.forEach((p, i) => add(p.name, 'Add a material', () => chooseStart('material', i)));
-    CRAFT_RECIPES.forEach((r, i) => add(r.name, 'Example', () => chooseStart('starter', i)));
+    CRAFT_RECIPES.forEach((r, i) => JagoNearCopies.includes(r.name) || add(r.name, 'Example', () => chooseStart('starter', i)));
     CraftBench.studies.forEach((s, i) => add(s.name, 'Guided example', () => CraftBench.openStudy(i)));
     if (current())
       for (const [kind, name] of Object.entries(EFFECTS))
