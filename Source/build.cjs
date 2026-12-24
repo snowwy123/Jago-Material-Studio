@@ -39,6 +39,7 @@ const parts={
  STUDIO_REFINEMENT:'studio-refinement.js',
  SEED_WORKSHOP:'seed-workshop.js',
  SUITE_ROUND:'suite-round.js',
+ MAP_SETS:'map-sets.js',
  SURFACE_WORKBENCH:'surface-workbench.js',
  SCANNED_TEXTURE:'scanned-texture.js',
  PRESS_FINISH:'press-finish.js',
