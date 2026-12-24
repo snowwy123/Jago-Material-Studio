@@ -21,3 +21,5 @@ For Windows, copy Source/Native-probes/press-finish.js into a new test folder as
 ## On a shape (0.20)
 
 `shape-view.js` draws the current colour, height, roughness and metallic maps on a WebGL 2 mesh over the canvas and refreshes after every edit. View settings are never saved in a project. `MaterialShape` (meshes and the GLB writer) has no page parts, so `Source/Tests/shape.test.cjs` runs it in Node. Page check: `Source/Tests/shape-browser.cjs`.
+
+New surface options in `surface-core.js` default to 0 so saved projects render exactly as before; `Tests/cloth-browser.cjs` checks that against an older engine. Branching veins, bark plates, pebbled grain and hand-hammered dimples work this way, and the built-in presets switch them on.
