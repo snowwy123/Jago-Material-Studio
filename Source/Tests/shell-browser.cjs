@@ -80,6 +80,14 @@ const { chromium } = require('playwright'),
       assert.ok(await p.evaluate(() => document.getElementById('preview').getBoundingClientRect().width > 100), 'artwork visible at ' + width);
     }
     checks.push('Every task fits from 1440 to 390 pixels wide');
+    await p.setViewportSize({ width: 1440, height: 900 });
+    await p.locator('[data-bench-tab=treatments]').click();
+    const had = await p.evaluate(() => current().effects.length);
+    await p.locator('[data-finish-pick=goldleaf]').click();
+    assert.deepEqual(await p.evaluate(() => [current().effects.length, current().effects.at(-1).kind]), [had + 1, 'goldleaf']);
+    await p.locator('[data-bench-tab=arrange]').click();
+    assert.equal(await p.locator('#panel .icon-row .sq').count(), 5);
+    checks.push('A pictured finish adds itself, and lining up takes one row');
     assert.deepEqual(errors, []);
     for (const c of checks) console.log('ok  ' + c);
   } finally {

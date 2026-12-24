@@ -150,7 +150,7 @@
   };
   const order = ['Source', 'Glass character', 'Lettering workshop', 'Drawing fill & outline', 'Material construction', 'Glass workshop', 'Drawing outlines', 'Material structure', 'Glass construction', 'Glass design', 'Glass panes', 'Pen & freehand', 'Condition & wear'],
     last = ['Repeat-edge workshop', 'Variations & combinations'],
-    open = ['Glass character', 'Drawing fill & outline', 'Lettering workshop', 'Material construction', 'Glass workshop', 'Material structure', 'Drawing outlines', 'Finishes', 'Placement & blending', 'Transform selected layer', 'Align artwork', 'Motion for this layer', 'Shape the motion', 'Motion starters', 'Direction & timing'];
+    open = ['Glass character', 'Drawing fill & outline', 'Lettering workshop', 'Material construction', 'Glass workshop', 'Material structure', 'Drawing outlines', 'Finishes', 'Placement & blending', 'Align artwork', 'Motion for this layer', 'Shape the motion', 'Motion starters', 'Direction & timing'];
   const rank = (t) => (order.includes(t) ? order.indexOf(t) : last.includes(t) ? 100 + last.indexOf(t) : 50);
 
   // A caption followed by its control becomes one row.
@@ -297,6 +297,12 @@
 
     const blocks = [...root.children].filter((e) => e !== head && !e.hidden && !e.matches('.piece-focus')).map(card);
     if (craftTab === 'source') blocks.sort((a, b) => rank(a.title) - rank(b.title));
+    if (craftTab === 'arrange') {
+      const places = ['Placement & blending', 'Align artwork', 'Transform selected layer', 'Reusable material kit'],
+        at = (t) => (places.includes(t) ? places.indexOf(t) : 2.5);
+      blocks.sort((a, b) => at(a.title) - at(b.title));
+      lineUp(root);
+    }
     root.append(...blocks.map((b) => b.block));
     const focus = root.querySelector('.piece-focus');
     if (focus) {
@@ -304,11 +310,73 @@
       head.after(focus);
     }
     rows(root);
+    if (craftTab === 'source') blocks.forEach(shorten);
     for (const row of all('.row', root)) {
       if (!row.children.length) row.remove();
       else if (row.children.length === all(':scope>input[type=color]', row).length) row.classList.add('colours');
     }
     say(root.querySelector('#addEffect option'), 'Add a finish…');
+  }
+
+  // The five edges and the middle sit in one row of pictures.
+  const edges = {
+    left: '<path d="M4 4v16M8 7h12v4H8zM8 14h7v3H8z"/>',
+    centre: '<path d="M12 3v18M3 12h18M7 8h10v8H7z"/>',
+    right: '<path d="M20 4v16M4 7h12v4H4zM9 14h7v3H9z"/>',
+    top: '<path d="M4 4h16M7 8h4v12H7zM14 8h3v7h-3z"/>',
+    bottom: '<path d="M4 20h16M7 4h4v12H7zM14 9h3v7h-3z"/>'
+  };
+  function lineUp(root) {
+    const found = Object.keys(edges).map((k) => root.querySelector(`[data-align-art="${k}"]`));
+    if (found.some((b) => !b)) return;
+    const row = found[0].parentElement;
+    row.classList.add('icon-row');
+    for (const b of found) {
+      const name = b.dataset.alignArt;
+      b.setAttribute('aria-label', name === 'centre' ? 'Centre' : 'Line up ' + name);
+      b.title = b.getAttribute('aria-label');
+      b.className = 'sq';
+      b.innerHTML = svg(edges[name]);
+      row.append(b);
+    }
+  }
+  // A long group of sliders shows its first few; the rest wait under one line that stays as you left it.
+  function shorten({ block, title }) {
+    if (block.tagName !== 'DETAILS') return;
+    const sliders = [...block.children].filter((e) => e.tagName === 'LABEL' && e.querySelector('input[type=range]'));
+    if (sliders.length < 7) return;
+    const rest = sliders.slice(4),
+      more = make('details', 'more');
+    rest[0].before(more);
+    more.append(make('summary', '', `${rest.length} more settings`), ...rest);
+    remember(more, 'more:' + title, false);
+  }
+
+  // A few finishes as they would look on this layer. One click adds one.
+  const quick = ['distress', 'stipple', 'goldleaf', 'patina', 'varnish', 'engrave'];
+  function finishPicks() {
+    const box = make('section', 'finish-picks'),
+      grid = make('div', 'library-cards');
+    for (const kind of quick) {
+      if (!EFFECTS[kind]) continue;
+      const b = button('', () => {
+        const l = current();
+        if (!l) return;
+        if (l.effects.length >= 16) return status('This layer has 16 finishes.');
+        change(() => l.effects.push(effect(kind, 0.5)));
+        craftTab = 'treatments';
+        renderUI();
+        status(EFFECTS[kind] + ' added to ' + l.name);
+      });
+      b.dataset.finishPick = kind;
+      b.append(make('strong', '', EFFECTS[kind].split(' / ')[0]));
+      const sample = { ...clone(current()), x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, visible: true, effects: [{ ...effect(kind, 0.6), id: 'sample' }] };
+      delete sample.motion;
+      libraryThumbnail(b, 'finish:' + kind + ':' + JSON.stringify(sample.source).slice(0, 4000), [sample]);
+      grid.append(b);
+    }
+    box.append(grid);
+    return box;
   }
 
   // A finish shows its switch, name and strength; everything else opens underneath.
@@ -343,13 +411,17 @@
     const more = make('div', 'pair two');
     more.append(
       button('Foil and stamping…', () => $('pressFinishButton').click()),
-      button('Raised metal letters…', () => $('metalLetteringButton').click()),
-      button('Browse all finishes', () => showLibrary('treatments')),
-      $('surfacePackInspector')
+      button('Raised metal letters…', () => $('metalLetteringButton').click())
     );
-    say($('finishWorkbench'), 'Try a finish on this layer…');
-    say($('surfacePackInspector'), 'Export surface maps…');
+    say($('finishWorkbench'), 'Compare finish recipes…');
+    const wide = make('div', 'pair two');
+    wide.append(button('All finishes', () => showLibrary('treatments')), $('finishWorkbench'));
+    // Surface maps are for after the look is right, so they close the panel.
+    const maps = $('surfacePackInspector');
+    say(maps, 'Export surface maps…');
+    finish.prepend(finishPicks(), wide);
     finish.append(more);
+    root.append(maps);
   }
 
   /* ---------- Which panel is showing ---------- */

@@ -200,3 +200,10 @@ dialog:has(.press-layout){width:min(1060px,94vw)}
 .on-shape #toolDock,.on-shape #zoomOut,.on-shape #fit,.on-shape #zoomIn,.on-shape #viewTile{display:none}
 #shapeCanvas[hidden],#shapeBar[hidden]{display:none}
 .on-shape :is(#viewPill,#surprise,#timeStrip,#busy){z-index:4}
+
+/* Finish pictures, and the row that lines artwork up. */
+.finish-picks .library-cards{margin:0 0 10px}
+#panel .icon-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#panel .icon-row .sq{width:100%;height:38px;background:var(--j-well)}
+#panel .icon-row .sq:hover{background:var(--j-rule)}
+#panel details.more{margin:2px 0 6px}
