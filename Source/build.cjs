@@ -41,6 +41,7 @@ const parts={
  SUITE_ROUND:'suite-round.js',
  MAP_SETS:'map-sets.js',
  SURFACE_WORKBENCH:'surface-workbench.js',
+ WEAVING_DRAFT:'weaving-draft.js',
  SCANNED_TEXTURE:'scanned-texture.js',
  PRESS_FINISH:'press-finish.js',
  METAL_LETTERING:'metal-lettering.js',
