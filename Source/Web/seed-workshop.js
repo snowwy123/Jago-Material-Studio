@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Deterministic, editable surface generation. Random exploration is separate from document edits.
 const SeedWorkshop=(()=>{
- const E=MaterialEngine,families=['wood','stone','marble','weave','brick','paper','metal','leather','sand','water','bark','ceramic','noise','gradient'];
+ const E=MaterialEngine,families=['wood','stone','marble','weave','brick','paper','metal','leather','sand','water','bark','ceramic','noise','gradient',...Object.keys(NaturalSurface.more)];
  const palettes={warm:['#623c28','#dec299'],cool:['#253e52','#9fc4c4'],botanical:['#354b37','#c5cda3'],ink:['#20252c','#e6e1d4'],jewel:['#34334f','#ba78a9'],earth:['#514a36','#b5a575']};
  const defaults={family:'wood',palette:'natural',style:'realistic',colour:true,structure:true,finishes:true,complexity:'balanced',finishCount:2};
  function random(seed){let v=E.seed(seed);return()=>{v+=0x6d2b79f5;let t=v;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}

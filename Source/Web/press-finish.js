@@ -33,7 +33,7 @@ const PressFinish=(()=>{
       colour+=edge*p.depth*(38+p.foilGloss*40)+(grain-.5)*6*p.foilWrinkle;
      }else{
       // Pressed interiors retain their colour while compressed grain and edge normals reveal depth.
-      colour=flattened*(kind==='deboss'?1-p.depth*.25:1+p.depth*.045);
+      colour=flattened*(kind==='deboss'?1-p.depth*.25:1+p.depth*(p.burnish??.045));
       colour+=edge*direction*p.depth*88+rim*p.pressSmooth*6;
      }
      // Side-wall lighting may extend a little outside the mark, without changing the object alpha.
@@ -57,9 +57,9 @@ const PressFinish=(()=>{
  function study(kind){
   const leather=kind!=='paper',l=MaterialObjects.objectLayer({shape:'label',material:leather?'leather':'paper',finish:leather?'cut':'torn',text:'',mark:'foil'});
   l.source.seed='press-study-'+kind;l.name={foil:'Hot foil on saddle leather',blind:'Blind-pressed leather',raised:'Raised leather seal',paper:'Foiled cotton stock'}[kind];
-  if(leather){l.source.dark='#3c2118';l.source.light='#a66e43';l.source.details={...l.source.details,pores:42,creases:.32,grain:.65};}
+  if(leather){l.source.dark='#3c2118';l.source.light='#a66e43';l.source.details={...l.source.details,pores:64,creases:.12,grain:.5,pebble:.28};}
   const e=effect(kind==='blind'?'deboss':kind==='raised'?'emboss':'foil',kind==='raised'?'JAGO\nLEATHERWORK':'FIELD NOTES\nNo. 01');e.params.markScale=.8;e.imprintSource.textSize=.095;if(kind==='foil'){e.params.foilGloss=.88;e.params.foilWrinkle=.45;}
-  if(kind==='blind')e.params.depth=.7;if(kind==='paper'){e.params.foilWrinkle=.4;l.source.dark='#c7bfa9';l.source.light='#f0ead7';}
+  if(kind==='blind')e.params.depth=.85;if(kind==='raised')Object.assign(e.params,{depth:1,burnish:.42,pressSmooth:.95,markScale:.62});if(kind==='paper'){e.params.foilWrinkle=.4;l.source.dark='#c7bfa9';l.source.light='#f0ead7';}
   l.effects=[e];return l;
  }
  function open(){

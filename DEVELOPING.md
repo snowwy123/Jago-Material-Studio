@@ -23,3 +23,11 @@ For Windows, copy Source/Native-probes/press-finish.js into a new test folder as
 `shape-view.js` draws the current colour, height, roughness and metallic maps on a WebGL 2 mesh over the canvas and refreshes after every edit. View settings are never saved in a project. `MaterialShape` (meshes and the GLB writer) has no page parts, so `Source/Tests/shape.test.cjs` runs it in Node. Page check: `Source/Tests/shape-browser.cjs`.
 
 New surface options in `surface-core.js` default to 0 so saved projects render exactly as before; `Tests/cloth-browser.cjs` checks that against an older engine. Branching veins, bark plates, pebbled grain and hand-hammered dimples work this way, and the built-in presets switch them on.
+
+## Surfaces, finishes and saved work
+
+`surface-natural.js` holds the redrawn surfaces and the weather pass; `surface-more.js` holds the ten newer materials with their colours and controls. `natural-finish.js` holds the redrawn finishes, the light sweep, the ready-made weathered materials and their controls. A saved layer without `source.make: 2`, or a finish without `make: 2`, always uses its original drawing, so change an old drawing only behind a new `make` number. Each surface returns height, tone, roughness and metallic, plus `accent` for the third colour and `shade` or `bleach` to light it.
+
+Weather lives in `source.weather`. `weather.paint` holds one mask per kind with a base of .5: lighter adds to the slider, darker takes away. The surface under the weather is kept between draws, so painting redraws only the weather.
+
+`node Source/Tests/natural-browser.cjs` compares saved layers with 0.26, then checks tile joins, sliders, loops, painting and Undo.

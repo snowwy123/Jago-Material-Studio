@@ -14,7 +14,7 @@ const PRESETS=[
  {name:'Dusk wash',kind:'gradient',dark:'#66485d',light:'#dcad88',scale:4}
 ];
 const TREATMENTS=[{name:'Worn stamp',effects:[['bleed',.35],['distress',.45]]},{name:'Old photocopy',effects:[['copy',.6],['grain',.35]]},{name:'Liquid ink',effects:[['marble',.65],['bleed',.4]]},{name:'Etched lines',effects:[['engrave',.6],['grain',.15]]},{name:'Soft smear',effects:[['smear',.5],['grain',.15]]},{name:'Dry print',effects:[['distress',.25],['grain',.3]]}];
-const effect=(kind,amount=.4)=>({id:uid(),kind,amount,enabled:true});
+const effect=(kind,amount=.4)=>({id:uid(),kind,amount,enabled:true,make:2});
 function layerFrom(preset){return{id:uid(),name:preset.name,source:{kind:preset.kind,dark:preset.dark,light:preset.light,scale:preset.scale||6,seed:'jago-1',angle:0},effects:[],visible:true,opacity:1,blend:'source-over',x:0,y:0,scale:1,rotation:0}}
 function fresh(){return{format:'jagomaterial',version:1,name:'An oak experiment',size:1024,background:'transparent',layers:[layerFrom(PRESETS[1])]}}
 let project=fresh(),selected=project.layers[0].id,mode='make',view='single',before=false,zoom=1,dirty=false,undoStack=[],redoStack=[],transaction=null,renderTicket=0,renderTimer=null,lastCanvas=null,savedPresets=[],lastSaved='',lastSavedSnapshot='',dialogOpener=null;

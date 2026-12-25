@@ -8,6 +8,8 @@ const parts={
  MATERIAL_STYLE:'material.css',
  LOOK:'look.js',
  ENGINE:'engine.js',
+ NATURAL:'surface-natural.js',
+ MORE:'surface-more.js',
  CORE:'surface-core.js',
  RENDER:'material-render.js',
  APP:'app.js',
@@ -45,6 +47,7 @@ const parts={
  SCANNED_TEXTURE:'scanned-texture.js',
  PRESS_FINISH:'press-finish.js',
  METAL_LETTERING:'metal-lettering.js',
+ NATURAL_FINISH:'natural-finish.js',
  LIT_EXPORT:'lit-export.js',
  SURFACE_PLAYGROUND:'surface-playground.js',
  SHAPE_VIEW:'shape-view.js',
@@ -52,7 +55,7 @@ const parts={
 };
 let html=read('index.html');
 const fill=(slot,text)=>{const mark='/*'+slot+'*/';if(html.split(mark).length!==2)throw Error('The page needs exactly one '+mark);html=html.replace(mark,()=>text)};
-const worker=['engine.js','surface-core.js','material-worker.js'].map(read).join('\n');new vm.Script(worker);
+const worker=['engine.js','surface-natural.js','surface-more.js','surface-core.js','material-worker.js'].map(read).join('\n');new vm.Script(worker);
 fill('WORKER',inline('const MATERIAL_WORKER_SOURCE='+JSON.stringify(worker)+';'));
 for(const [slot,file]of Object.entries(parts)){
  let code=read(file);
